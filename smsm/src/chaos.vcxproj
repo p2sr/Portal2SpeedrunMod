@@ -137,6 +137,8 @@
     <ClInclude Include="Modules\Module.hpp" />
     <ClInclude Include="Modules\Tier1.hpp" />
     <ClInclude Include="Offsets.hpp" />
+    <ClInclude Include="Offsets\Default.hpp" />
+    <ClInclude Include="Offsets\Portal 2 10256.hpp" />
     <ClInclude Include="Plugin.hpp" />
     <ClInclude Include="Portal2.hpp" />
     <ClInclude Include="Utils.hpp" />

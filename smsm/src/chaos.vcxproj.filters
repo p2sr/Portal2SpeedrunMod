@@ -93,6 +93,12 @@
     <ClInclude Include="Offsets.hpp">
       <Filter>Source\Offset stuff</Filter>
     </ClInclude>
+    <ClInclude Include="Offsets\Default.hpp">
+      <Filter>Source\Offset stuff</Filter>
+    </ClInclude>
+    <ClInclude Include="Offsets\Portal 2 10256.hpp">
+      <Filter>Source\Offset stuff</Filter>
+    </ClInclude>
     <ClInclude Include="Modules\Tier1.hpp">
       <Filter>Source\Modules</Filter>
     </ClInclude>
