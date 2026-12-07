@@ -7,6 +7,7 @@ int RegisterConCommand;
 int UnregisterConCommand;
 int FindCommandBase;
 int m_pConCommandList;
+int m_DisplayFuncs;
 
 // CEngineClient
 int GetScreenSize;

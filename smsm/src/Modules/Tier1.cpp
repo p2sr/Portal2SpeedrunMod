@@ -42,6 +42,11 @@ bool Tier1::Init()
         && this->ConVar_VTable2
         && this->AutoCompletionFunc;
 }
+bool Tier1::IsConsoleReady()
+{
+    auto m_DisplayFuncs = reinterpret_cast<CUtlVector<void*>*>((uintptr_t)this->g_pCVar->ThisPtr() + Offsets::m_DisplayFuncs);
+    return m_DisplayFuncs->Count() > 0;
+}
 void Tier1::Shutdown()
 {
     Interface::Delete(this->g_pCVar);

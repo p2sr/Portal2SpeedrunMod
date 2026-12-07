@@ -7,6 +7,7 @@ extern int RegisterConCommand;
 extern int UnregisterConCommand;
 extern int FindCommandBase;
 extern int m_pConCommandList;
+extern int m_DisplayFuncs;
 
 // CEngineClient
 extern int GetScreenSize;

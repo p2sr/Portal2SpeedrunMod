@@ -43,6 +43,46 @@ DEFINE_SCRIPTFUNC(RefreshEntity, "Executes 'Activate()' function for given entit
 DEFINE_SCRIPTFUNC(DialogueMute_SetForceState, "Forces dialogue mute state.")
 END_SCRIPTDESC()
 
+// Plugins in the addons folder get loaded before the game is ready for us, so
+// keep re-queueing this command until it is (before config.cfg/autoexec.cfg)
+static ConCommand* g_deferredLoadCommand = nullptr;
+static Engine::_Cbuf_AddText g_deferredCbufAddText = nullptr;
+
+static void smsm_deferred_load_callback(const CCommand& args) {
+    if (!tier1->IsConsoleReady()) {
+        // try again next tick
+        g_deferredCbufAddText(0, "smsm_deferred_load\n", 1);
+        return;
+    }
+
+    tier1->UnregisterConCommand(tier1->g_pCVar->ThisPtr(), g_deferredLoadCommand);
+    smsm.Load(nullptr, nullptr);
+}
+
+static bool DeferLoad() {
+    if (auto engineClient = Interface::Create(MODULE("engine"), "VEngineClient015", false)) {
+        auto ClientCmd = engineClient->Original(Offsets::ClientCmd);
+        Memory::Read<Engine::_Cbuf_AddText>(ClientCmd + Offsets::Cbuf_AddText, &g_deferredCbufAddText);
+        Interface::Delete(engineClient);
+    }
+    if (!g_deferredCbufAddText)
+        return false;
+
+    g_deferredLoadCommand = new ConCommand();
+    g_deferredLoadCommand->ConCommandBase_VTable = tier1->ConCommand_VTable;
+    g_deferredLoadCommand->m_pszName = "smsm_deferred_load";
+    g_deferredLoadCommand->m_pszHelpString = "";
+    g_deferredLoadCommand->m_nFlags = FCVAR_HIDDEN;
+    g_deferredLoadCommand->m_fnCommandCallback = smsm_deferred_load_callback;
+    g_deferredLoadCommand->m_bHasCompletionCallback = false;
+    g_deferredLoadCommand->m_bUsingNewCommandCallback = true;
+    g_deferredLoadCommand->m_bUsingCommandCallbackInterface = false;
+    tier1->RegisterConCommand(tier1->g_pCVar->ThisPtr(), g_deferredLoadCommand);
+
+    g_deferredCbufAddText(0, "smsm_deferred_load\n", 0);
+    return true;
+}
+
 SMSM::SMSM()
     : game(Game::CreateNew())
     , plugin(new Plugin())
@@ -56,17 +96,24 @@ SMSM::SMSM()
 
 // Used callbacks
 bool SMSM::Load(CreateInterfaceFn interfaceFactory, CreateInterfaceFn gameServerFactory) {
-    console = new Console();
-    if (!console->Init())
-        return false;
+    // Load runs a second time when it was deferred
+    if (!console) {
+        console = new Console();
+        if (!console->Init())
+            return false;
+    }
 
     if (this->game) {
         this->game->LoadOffsets();
 
-        this->modules->AddModule<Tier1>(&tier1);
+        if (!tier1)
+            this->modules->AddModule<Tier1>(&tier1);
         this->modules->InitAll();
 
         if (tier1 && tier1->hasLoaded) {
+            if (!tier1->IsConsoleReady())
+                return DeferLoad();
+
             this->cheats->Init();
 
             this->modules->AddModule<Engine>(&engine);

@@ -20,7 +20,7 @@ void Portal2::LoadOffsets()
     InternalSetIntValue = 14; // ConVar
     ClientCmd = 7; // CEngineClient
     GetClientStateFunction = 4; // CEngineClient::ClientCmd
-    Cbuf_AddText = 46; // CEngineClient::ClientCmd
+    Cbuf_AddText = 74; // CEngineClient::ClientCmd
     s_CommandBuffer = 82; // Cbuf_AddText
     CCommandBufferSize = 9556; // Cbuf_AddText
     m_bWaitEnabled = 8265; // CCommandBuffer::AddText
@@ -64,6 +64,7 @@ void Portal2::LoadOffsets()
     UnregisterConCommand = 10; // CCvar
     FindCommandBase = 13; // CCVar
     m_pConCommandList = 48; // CCvar
+    m_DisplayFuncs = 24; // CCvar
 
     // vscript.dll
 
@@ -107,7 +108,7 @@ void Portal2::LoadOffsets()
     InternalSetIntValue = 21; // ConVar
     ClientCmd = 7; // CEngineClient
     GetClientStateFunction = 9; // CEngineClient::ClientCmd
-    Cbuf_AddText = 35; // CEngineClient::ClientCmd
+    Cbuf_AddText = 66; // CEngineClient::ClientCmd
     s_CommandBuffer = 52; // Cbuf_AddText
     CCommandBufferSize = 9556; // Cbuf_AddText
     m_bWaitEnabled = 8265; // CCommandBuffer::AddText
@@ -151,6 +152,7 @@ void Portal2::LoadOffsets()
     UnregisterConCommand = 10; // CCvar
     FindCommandBase = 13; // CCVar
     m_pConCommandList = 48; // CCvar
+    m_DisplayFuncs = 24; // CCvar
 
     // vscript.so
 

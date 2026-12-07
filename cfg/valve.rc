@@ -1,5 +1,3 @@
-plugin_load smsm
-
 exec joystick.cfg
 exec autoexec.cfg
 

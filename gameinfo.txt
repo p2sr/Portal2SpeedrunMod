@@ -20,6 +20,9 @@
 			Game				|gameinfo_path|.
 			Game				portal2
 			Game				"|gameinfo_path|../../common/Portal 2/portal2"
+			// The engine only loads addons/*.vdf found on the Mod path, this makes it also load
+			// plugins from Portal 2's addons folder (e.g. SAR). Portal 2 doesn't support "Game+Mod".
+			Mod					portal2
 		}
 	}
 }

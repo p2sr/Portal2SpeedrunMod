@@ -33,6 +33,7 @@ jobs:
         with:
           name: mod-files
           path: |
+            addons/
             cfg/
             maps/
             resource/
@@ -60,11 +61,17 @@ jobs:
             cd smsm
             make -j$(nproc)
 
+        # SMSM is loaded from addons/smsm.vdf, which points at addons/smsm
+        - name: Package
+          run: |
+            mkdir -p package/addons
+            cp smsm/smsm.so package/addons/
+
         - name: Upload Artifact
           uses: actions/upload-artifact@v4
           with:
             name: smsm-linux
-            path: smsm/smsm.so
+            path: package/
             if-no-files-found: error
 
   build-win:
@@ -83,13 +90,17 @@ jobs:
             cd smsm
             msbuild -m -t:chaos -p:"Platform=x86" SMSM.sln
 
+        # SMSM is loaded from addons/smsm.vdf, which points at addons/smsm
+        - name: Package
+          run: |
+            New-Item -ItemType Directory -Force package\addons
+            Copy-Item smsm\bin\smsm.dll, smsm\bin\smsm.pdb package\addons\
+
         - name: Upload Artifact
           uses: actions/upload-artifact@v4
           with:
             name: smsm-windows
-            path: |
-              smsm\bin\smsm.dll
-              smsm\bin\smsm.pdb
+            path: package/
             if-no-files-found: error
 
   merge:

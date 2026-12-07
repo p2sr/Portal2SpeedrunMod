@@ -25,6 +25,7 @@ public:
     _AutoCompletionFunc AutoCompletionFunc = nullptr;
 
     Tier1();
+    bool IsConsoleReady();
     bool Init() override;
     void Shutdown() override;
     const char* Name() override { return MODULE(TIER1); }
