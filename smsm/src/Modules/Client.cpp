@@ -8,12 +8,12 @@
 #include "Modules/Console.hpp"
 #include "Modules/VGui.hpp"
 
-REDECL(Client::RenderView);
-DETOUR(Client::RenderView, const CViewSetup& view, int nClearFlags, int whatToDraw) {
+REDECL(Client::View_Render);
+DETOUR(Client::View_Render, void* rect) {
     vgui->AllowCustomHudThisFrame();
     client->UpdatePortalGunIndicatorColor();
 
-    return client->RenderView(thisptr, view, nClearFlags, whatToDraw);
+    return client->View_Render(thisptr, rect);
 }
 
 CNewParticleEffect* Client::GetParticleSystem(CNewParticleEffect* prev) {
@@ -64,7 +64,7 @@ bool Client::Init()
 
     this->g_ClientDLL = Interface::Create(this->Name(), "VClient016");
     if (this->g_ClientDLL) {
-        this->g_ClientDLL->Hook(Client::RenderView_Hook, Client::RenderView, Offsets::RenderView);
+        this->g_ClientDLL->Hook(Client::View_Render_Hook, Client::View_Render, Offsets::View_Render);
     }
 
     auto leaderboard = Command("+leaderboard");

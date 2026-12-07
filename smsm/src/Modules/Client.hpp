@@ -22,7 +22,7 @@ public:
 
 
 
-    DECL_DETOUR(RenderView, const CViewSetup& view, int nClearFlags, int whatToDraw);
+    DECL_DETOUR(View_Render, void* rect);
     //DECL_DETOUR(HudUpdate, unsigned int a2);
 public:
     Client();

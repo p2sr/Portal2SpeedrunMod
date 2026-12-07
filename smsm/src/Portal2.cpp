@@ -44,7 +44,7 @@ void Portal2::LoadOffsets()
     GetHud = 125; // cc_leaderboard_enable
     FindElement = 135; // cc_leaderboard_enable
     ChatPrintf = 22; // CBaseHudChat
-    RenderView = 26;
+    View_Render = 26; // CHLClient
 
     // server.dll
     m_hActiveWeapon = 2140; // CBaseEntity
@@ -132,7 +132,7 @@ void Portal2::LoadOffsets()
     GetHud = 130; // cc_leaderboard_enable
     FindElement = 143; // cc_leaderboard_enable
     ChatPrintf = 25; // CBaseHudChat
-    RenderView = 26;
+    View_Render = 26; // CHLClient
 
     // server.so
     m_hActiveWeapon = 2164; // CBaseEntity

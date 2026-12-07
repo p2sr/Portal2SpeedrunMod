@@ -267,8 +267,11 @@ void SMSM::DialogueMute_Update() {
         const char* mixers[] = { "gladosVO", "potatosVO", "announcerVO", "wheatleyVO", "coreVO", "caveVO" };
         const float defaults[] = { 0.7f, 0.4f, 0.7f, 0.7f, 0.75f, 0.88f };
         char command[512] = "";
-        for (int i = 0; i < 6; i++) {
-            sprintf(command, "%ssnd_setmixer %s vol %f;", command, mixers[i], (newState ? defaults[i] : 0.001f));
+        size_t len = 0;
+        for (int i = 0; i < 6 && len < sizeof(command); i++) {
+            int written = snprintf(command + len, sizeof(command) - len, "snd_setmixer %s vol %f;", mixers[i], (newState ? defaults[i] : 0.001f));
+            if (written < 0) break;
+            len += written;
         }
         engine->Cbuf_AddText(0, command, 0);
         DialogueMute_Previous = newState;

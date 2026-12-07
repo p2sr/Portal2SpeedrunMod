@@ -13,7 +13,7 @@ int m_DisplayFuncs;
 int GetScreenSize;
 int ClientCmd;
 int GetActiveSplitScreenPlayerSlot;
-int RenderView;
+int View_Render;
 
 // ConVar
 int InternalSetValue;

@@ -19,7 +19,7 @@ REDECL(VGui::Paint);
 DETOUR(VGui::Paint, int mode)
 {
     // drawing custom gui only once per frame
-    // flag is set by RenderView detour in client
+    // flag is set by View_Render detour in client
     if (vgui->canDrawThisFrame) { 
         smsm.DialogueMute_Update(); // squeezing this in here
         for (auto hud : vgui->huds) {
