@@ -50,7 +50,7 @@ msbuild -m -p:"Platform=x86" SMSM.sln
 
 You'll need:
 
-- `g++-10-multilib`
+- `g++-multilib`
 
 ```bash
 make -j$(nproc)
