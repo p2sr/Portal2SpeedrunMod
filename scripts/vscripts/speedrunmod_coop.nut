@@ -769,8 +769,9 @@ else if ( pszMapName == "mp_coop_paint_red_racer" )
     EntFire( "catapult_launch_exit", "AddOutput", "upperThreshold 1.56" );
     EntFire( "catapult_launch_exit", "AddOutput", "playerSpeed 1800" );
 
-    // Open ending when turret conditons are met
-    EntFire("counter_kill_all_turrets", "AddOutput", "OnHitMax @relay_exit_door_open:trigger")
+    // Open once at the turret threshold so the second player cannot restart the animation mid-fling.
+    EntFire( "counter_kill_all_turrets", "AddOutput", "OnHitMax @relay_exit_door_open:Trigger" );
+    EntFire( "@relay_exit_door_open", "AddOutput", "OnTrigger @relay_exit_door_open:Disable" );
 }
 else if ( pszMapName == "mp_coop_paint_speed_catch" )
 {
