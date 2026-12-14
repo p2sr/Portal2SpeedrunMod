@@ -150,6 +150,11 @@ void SMSM::Unload() {
 const char* SMSM::GetPluginDescription() {
     return SMSM_SIGNATURE;
 }
+void SMSM::ServerActivate(void* pEdictList, int edictCount, int clientMax) {
+    if (this->mode == UltimateSpeedrun)
+        this->cheats->ApplyUltimateSpeedrun();
+}
+
 void SMSM::LevelShutdown() {
     console->DevMsg("SMSM::LevelShutdown\n");
 
@@ -197,10 +202,18 @@ void SMSM::ForceAct5MenuBackground() {
 
 
 void SMSM::SetMode(int mode) {
+    const int previousMode = this->mode;
     this->mode = mode;
     //reset param table and other stuff when switching modes
     this->ResetModeVariables();
-    if (this->mode != mode)this->paramsChanged = true;
+    if (previousMode != mode)
+        this->paramsChanged = true;
+
+    if (mode == UltimateSpeedrun) {
+        this->cheats->ApplyUltimateSpeedrun();
+    } else if (previousMode == UltimateSpeedrun) {
+        this->cheats->RevertUltimateSpeedrun();
+    }
 }
 
 void SMSM::ResetModeVariables() {
@@ -356,7 +369,5 @@ void SMSM::OnEdictFreed(const void* edict)
 }
 int SMSM::ClientConnect(bool* bAllowConnect, void* pEntity, const char* pszName, const char* pszAddress, char* reject, int maxrejectlen) {
     return 0;
-}
-void SMSM::ServerActivate(void* pEdictList, int edictCount, int clientMax) {
 }
 #pragma endregion

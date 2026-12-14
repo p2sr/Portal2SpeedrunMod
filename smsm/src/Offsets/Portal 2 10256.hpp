@@ -45,6 +45,13 @@ OFFSET_DEFAULT(gpGlobals, 14, 9) // UTIL_PlayerByIndex
 OFFSET_DEFAULT(Think, 31, 31) // CServerGameDLL
 OFFSET_DEFAULT(m_hGroundEntity, 344, 352) // CBaseEntity
 OFFSET_DEFAULT(m_iHealth, 528, 536) // CBaseEntity
+OFFSET_DEFAULT(m_vecBaseVelocity, 352, 360) // CBaseEntity
+OFFSET_DEFAULT(AirAccelerate, 24, 23) // CPortalGameMovement
+OFFSET_DEFAULT(AirMove, 25, 24) // CPortalGameMovement
+OFFSET_DEFAULT(CheckJumpButton, 36, 37) // CPortalGameMovement
+OFFSET_DEFAULT(TryPlayerMove, 39, 40) // CPortalGameMovement
+OFFSET_DEFAULT(player, 4, 4) // CGameMovement
+OFFSET_DEFAULT(mv, 8, 8) // CGameMovement
 OFFSET_DEFAULT(GetIServerEntity, 1, 2) // CServerTools
 OFFSET_DEFAULT(m_EntPtrArray, 61, 48) // CServerTools::GetIServerEntity
 //OFFSET_WINDOWS(CBaseEntityActivate, 37)
