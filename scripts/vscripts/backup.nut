@@ -19,10 +19,10 @@ function SLBS_Backup(){
         SLBS_initiated = true;
     }
 
+    // Save the mode even when none of its parameters changed.
+    SLBS_mode = smsm.GetMode();
+
     if(smsm.AreModeParamsChanged()){
-        //backups mode and parameters
-        SLBS_mode = smsm.GetMode();
-        
         local paramLen = smsm.GetModeParamsNumber();
         local params = {};
         for(local i=0;i<paramLen;i++){

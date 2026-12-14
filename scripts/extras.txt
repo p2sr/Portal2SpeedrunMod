@@ -20,6 +20,13 @@
 		"pic"		"srmod/menu_modes/celeste"
 		"command"	"sm_mode 2;map sp_a1_intro1"
 	}
+	"ultimate_speedrun"
+	{
+		"title"		"The Ultimate Speedrun"
+		"subtitle"	"Autojump, faster air control and no portal delay."
+		"pic"		"srmod/menu_modes/normal"
+		"command"	"sm_mode 7;map sp_a1_intro1"
+	}
 	"space"{}
 	"p2r3_cat"
 	{

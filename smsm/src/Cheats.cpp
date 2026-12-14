@@ -14,6 +14,8 @@ Variable ui_loadingscreen_transition_time;
 Variable ui_loadingscreen_fadein_time;
 Variable ui_loadingscreen_mintransition_time;
 Variable sv_player_collide_with_laser;
+static Variable portalgun_fire_delay;
+static const char* fireDelayDefault = nullptr;
 
 Variable sv_cheats;
 Variable crosshair;
@@ -27,6 +29,7 @@ void Cheats::Init()
     ui_loadingscreen_fadein_time = Variable("ui_loadingscreen_fadein_time");
     ui_loadingscreen_mintransition_time = Variable("ui_loadingscreen_mintransition_time");
     sv_player_collide_with_laser = Variable("sv_player_collide_with_laser");
+    portalgun_fire_delay = Variable("portalgun_fire_delay");
 
     sv_transition_fade_time.Modify(FCVAR_DEVELOPMENTONLY, FCVAR_CHEAT | FCVAR_HIDDEN);
     sv_transition_fade_time.SetValue(0);
@@ -53,10 +56,34 @@ void Cheats::Init()
 }
 void Cheats::Shutdown()
 {
+    this->RevertUltimateSpeedrun();
     Variable::UnregisterAll();
     Command::UnregisterAll();
 }
 
+void Cheats::ApplyUltimateSpeedrun()
+{
+    auto delay = portalgun_fire_delay.ThisPtr();
+    if (!delay)
+        return;
+
+    // The engine resets cheat cvars to their defaults on map and save loads.
+    if (!fireDelayDefault) {
+        fireDelayDefault = delay->m_pszDefaultValue;
+        delay->m_pszDefaultValue = "0";
+    }
+    portalgun_fire_delay.SetValue("0");
+}
+
+void Cheats::RevertUltimateSpeedrun()
+{
+    if (!fireDelayDefault)
+        return;
+
+    portalgun_fire_delay.ThisPtr()->m_pszDefaultValue = fireDelayDefault;
+    portalgun_fire_delay.SetValue(fireDelayDefault);
+    fireDelayDefault = nullptr;
+}
 
 CON_COMMAND(sm_mode, "sm_mode <mode> - select Speedrun Mod mode.\n") {
     if (args.ArgC() != 2) {
