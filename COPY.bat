@@ -7,6 +7,7 @@ SET "dest=%ProgramFiles(x86)%\Steam\steamapps\sourcemods\Portal 2 Speedrun Mod"
 SET "vpk=%ProgramFiles(x86)%\Steam\steamapps\common\Portal 2\bin\vpk.exe"
 
 REM MKDIR "%dest%"
+REM xcopy /E /V /Y /I "addons"       "%dest%\addons"
 REM xcopy /E /V /Y /I "cfg"          "%dest%\cfg"
 REM xcopy /E /V /Y /I "maps"         "%dest%\maps"
 REM xcopy /E /V /Y /I "resource"     "%dest%\resource"

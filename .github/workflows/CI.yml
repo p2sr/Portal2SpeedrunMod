@@ -33,6 +33,7 @@ jobs:
         with:
           name: mod-files
           path: |
+            addons/
             cfg/
             maps/
             resource/

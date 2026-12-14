@@ -47,9 +47,6 @@ extern int SetSignonState;
 // CVEngineServer
 extern int ClientCommand;
 
-// CBaseHudChat
-extern int ChatPrintf;
-
 // CCommandBuffer
 extern int m_bWaitEnabled;
 
@@ -101,8 +98,6 @@ extern int hoststate;
 extern int Cbuf_AddText;
 extern int s_CommandBuffer;
 extern int CCommandBufferSize;
-extern int GetHud;
-extern int FindElement;
 extern int ProcessMovement;
 extern int UTIL_PlayerByIndex;
 extern int gpGlobals;
