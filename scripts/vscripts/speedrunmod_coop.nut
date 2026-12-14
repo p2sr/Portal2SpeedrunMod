@@ -4,8 +4,8 @@
 // Notes:   This script must be executed upon map loading to function
 //          correctly, specifically after mapspawn.nut. Running the script
 //          prematurely, before entities are initialized, may result in errors.
-//          The script has been developed through a server plugin utilizing the
-//          the call to ServerActivate defined in IServerPluginCallbacks.
+//          It's run from debug_scripts/mp_coop_transition_list.nut once all
+//          of the map's entities have spawned.
 //-----------------------------------------------------------------------------
 
 if ( !( "Entities" in this ) )
