@@ -88,7 +88,7 @@ jobs:
         - name: Build
           run: |
             cd smsm
-            msbuild -m -t:chaos -p:"Platform=x86" SMSM.sln
+            msbuild -m -t:chaos -p:"Platform=x86" -p:"Configuration=Release" SMSM.sln
 
         # SMSM is loaded from addons/smsm.vdf, which points at addons/smsm
         - name: Package
